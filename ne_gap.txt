@@ -1,0 +1,40 @@
+NE library objects not present in the archive (37 of 33340)
+Format: id	fileType	identifier	checksum	inGameName
+
+34526	parkobj	alex.terrain_edge.fieldstone.parkobj	1fc603539b82ec6a9eed39c7c9cce5f9	Fieldstone
+34718	parkobj	FuturaURWExtraBold3DSignTwoTier	9e746494935e3940ccdd4622099d379b	Futura URW Extra Bold 3D Sign Two-Tier
+34641	parkobj	spartan.ride.hoverbike_racers	d53dccb0a0e5c13adeb52400070f0c69	Hoverbike Racers
+34640	parkobj	spartan.ride.hovercar_racers	79852a9a69b30b2ce46b6cdcf1004041	Hovercar Racers
+34639	parkobj	spartan.ride.monster_truck_racers	d55dc3eba6111baca9c20894e7b3dbad	Monster Truck Racers
+34611	parkobj	spartan2099.scenery_large.ARCR19recolor01	40096c7d0d5ce3f407f449616e890853	argonath creatures 19 (Spartan recolor)
+34610	parkobj	jungle_deck_path01	85e97a48274ca16b3e14b83d7255eb3b	Jungle Deck Path
+33635	parkobj	custom.ride.juniorkart	7f896357e0f2d7d17a746989a69b30bd	Junior Karts
+27236	parkobj	Ethan.scenery_small.xxbqrk29_3colorable	c941221c8c0c0762060c28c55d5bd9d1	Base Block-Grey Rock©ToonTowner 3 colorable - by Ethan -
+27237	parkobj	Ethan.scenery_small.xxbqrk22_3colorable	6280e173237c067e2c79511b2a89f67f	Base Block-Grey Rock©ToonTowner 3 colorable - by Ethan -
+24951	parkobj	ethan.terrain_surface.Dark_Purple_redsand.parkobj	6b9d11ce19e2d902f0df0d0fa6d4bd28	Dark Purple redsand - by Ethan - 
+24962	parkobj	ethan.terrain_surface.Light_Brown_redsand.parkobj	66678a3be3f4e09774ec2c95b3e64b84	Light Brown redsand - by Ethan - 
+23445	parkobj	Ethan.scenery_small.XXBQRK21_3colorable	55a026691b9f3de4d7476d2020e3edb7	Base Block-Grey Rock©ToonTowner - 3 Colorable by Ethan -
+23446	parkobj	ethan.terrain_surface.Bordeaux_Red_redsand.parkobj	374ec567066c577227ba8e3dccd5c25a	Bordeaux Red redsand - by Ethan - 
+23447	parkobj	ethan.terrain_surface.Bright_Purple_redsand.parkobj	42c01d090f845c10cef8702e57ea1c08	Bright Purple redsand - by Ethan - 
+23448	parkobj	ethan.terrain_surface.Bright_Red_redsand.parkobj	9610d45b6d07d20e032400542cbd5278	Bright Red redsand - by Ethan - 
+23449	parkobj	ethan.terrain_surface.Bright_Yellow_redsand.parkobj	8c92f4a57a372ad637ad1b21fcd2e554	Bright Yellow redsand - by Ethan - 
+23464	parkobj	ethan.terrain_surface.Coral_Pink_redsand.parkobj	46d48c6e2f93abc368f5f73a87ee1c9d	Coral Pink redsand - by Ethan - 
+23465	parkobj	ethan.terrain_surface.Dark_Blue_redsand.parkobj	e298bd2107d3ec1b812e7a5dc109cb6a	Dark Blue redsand - by Ethan - 
+23466	parkobj	ethan.terrain_surface.Dark_Green_redsand.parkobj	bc2a1c65602403972df0820b5f68ce2e	Dark Green redsand - by Ethan - 
+23467	parkobj	ethan.terrain_surface.Dark_Orange_redsand.parkobj	89ef86cc2659ef53820958c59f91fd9b	Dark Orange redsand - by Ethan - 
+23468	parkobj	ethan.terrain_surface.Dark_Pink_redsand.parkobj	1df114864a7b93eb75aba3e1e8f3c003	Dark Pink redsand - by Ethan - 
+23469	parkobj	ethan.terrain_surface.Dark_Yellow_redsand.parkobj	227c41f6c1703e63c364cf58f97705fc	Dark Yellow redsand - by Ethan - 
+23477	parkobj	ethan.terrain_surface.Deep_Water_redsand.parkobj	699aac60c856467d9e61b599e9fab150	Deep Water redsand - by Ethan - 
+23567	parkobj	ethan.terrain_surface.Honeydew_redsand.parkobj	4008a3140f461e786e5889ec529431bd	Honeydew redsand - by Ethan - 
+23586	parkobj	ethan.terrain_surface.Periwinkle_redsand.parkobj	873fca809f6c5d7cc9e4d20f09a8811d	Periwinkle redsand - by Ethan - 
+22649	parkobj	ethan.terrain_surface.Bright_Pink_redsand.parkobj	929ce39d9cdcc8c04db7a82e6cc26863	Bright Pink redsand - by Ethan - 
+21471	parkobj	ethan.terrain_surface.Black_redsand.parkobj	63959737fe9093426882e6fec9ddaadd	Black redsand - by Ethan - 
+21511	parkobj	ethan.terrain_surface.Forest_Green_redsand.parkobj	ecda63015646eafe9f2da7e5cc1555fc	Forest Green redsand - by Ethan - 
+21524	parkobj	ethan.terrain_surface.Grey_redsand.parkobj	0a416e2c1bfda1dcc837abf877f328ec	Grey redsand - by Ethan - 
+21536	parkobj	ethan.terrain_surface.Lavender_redsand.parkobj	050a02536aa399825ecdc8f1d1b6cf6c	Lavender redsand - by Ethan - 
+21560	parkobj	ethan.terrain_surface.Saturated_Brown_redsand.parkobj	55b290057aa7d672209aaa3640e31a62	Saturated Brown redsand - by Ethan - 
+21561	parkobj	ethan.terrain_surface.Saturated_Green_redsand.parkobj	ca5ce4a0dad3a18aec645f5e11114398	Saturated Green redsand - by Ethan - 
+21567	parkobj	ethan.terrain_surface.Tan_redsand.parkobj	706876752a43c1a304d1e8457d07f68e	Tan redsand - by Ethan - 
+21583	parkobj	ethan.terrain_surface.Umber_redsand.parkobj	98520f9cc8576574aa2fa0ba9d6b4050	Umber redsand - by Ethan - 
+21584	parkobj	ethan.terrain_surface.Violet_redsand.parkobj	b0d68ebd3c345c519976d13f000f7837	Violet redsand - by Ethan - 
+21585	parkobj	ethan.terrain_surface.White_redsand.parkobj	f449166b7af7a53e7e657925280021fe	White redsand - by Ethan - 
