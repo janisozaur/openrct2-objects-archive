@@ -1,4 +1,4 @@
-# Release notes — objects-2026-12-19 (draft)
+# Consolidated OpenRCT2 objects archive — 2026-12-19
 
 Consolidated OpenRCT2 / RCT object archive, deduplicated by content (one copy
 per MD5). Full per-file provenance — including every source copy that was
@@ -6,8 +6,9 @@ collapsed — is in `index.json` (attached to the repo, not the asset).
 
 ## Numbers
 
-- 81,392 files indexed / 5.32 GiB; after MD5 dedup: see the asset's file count
-  printed by `make_release.py` (~65k expected)
+- 81,392 files indexed / 5.32 GiB; after MD5 dedup: **53,756 unique files**
+  (27,636 duplicate copies collapsed) → 3.42 GiB compressed (`zstd -19`),
+  split into 2 parts of ≤1900 MiB each
 - nedesigns object library: 33,258 / 33,340 objects present; the 37 missing are
   server-side no-file records (listed in `ne_gap.txt`)
 - 15,832 objects here exist in no nedesigns record (`missing_from_ne.txt`)
