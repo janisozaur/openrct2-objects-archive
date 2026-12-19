@@ -38,33 +38,36 @@ def main():
     entries = manifest["objects"] if isinstance(manifest, dict) else manifest
 
     seen_md5 = set()
-    paths = []
+    kept = []
     skipped_dup = 0
     for e in entries:
         if e["md5"] in seen_md5:
             skipped_dup += 1
             continue
         seen_md5.add(e["md5"])
-        p = root / e["path"]
-        if not p.exists():
-            print(f"warning: missing {e['path']}", file=sys.stderr)
+        rel = e["path"]
+        if not (root / rel).exists():
+            print(f"warning: missing {rel}", file=sys.stderr)
             continue
-        paths.append(p)
+        kept.append(rel)
 
     date = datetime.date.today().isoformat()
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir = out_dir.resolve()
     ext = "tar.zst" if shutil.which("zstd") else "tar.gz"
     asset = out_dir / f"objects-{date}.{ext}"
 
-    # null-separated list -> tar (80k+ paths, spaces in names)
+    # null-separated list -> tar (80k+ paths, spaces in names). Member names
+    # are tree-relative (tar runs with cwd=root) so the asset extracts to a
+    # clean, location-independent tree.
     lst = out_dir / f".files-{date}.lst"
     with open(lst, "wb") as f:
-        for p in paths:
-            f.write(str(p).encode() + b"\0")
+        for rel in kept:
+            f.write(rel.encode() + b"\0")
     comp = ("zstd", f"-{args.level}") if ext == "tar.zst" else ("gzip", f"-{args.level}")
     with open(asset, "wb") as out:
-        tar = subprocess.Popen(["tar", "--null", "-cf", "-", "-T", lst], cwd="/")
+        tar = subprocess.Popen(["tar", "--null", "-cf", "-", "-T", str(lst)], cwd=root)
         proc = subprocess.Popen([comp[0], *comp[1].split(), "-o", str(asset)], stdin=tar.stdout, stdout=out)
         tar.stdout.close()
         if proc.wait() != 0:
@@ -85,11 +88,10 @@ def main():
             d = hashlib.sha256(part.read_bytes()).hexdigest()
             lines.append(f"{d}  {part.name}")
         asset.unlink()
-    sums.write_text("\n".join(lines) + "\n")
 
     size_mb = asset.stat().st_size / 2**20 if asset.exists() else sum(
         p.stat().st_size for p in out_dir.glob(asset.name + ".part-*")) / 2**20
-    print(f"asset: {asset.name}  {size_mb:.1f} MiB  from {len(paths)} files "
+    print(f"asset: {asset.name}  {size_mb:.1f} MiB  from {len(kept)} files "
           f"({skipped_dup} duplicate copies collapsed)")
     print(f"checksums: {sums}")
 
