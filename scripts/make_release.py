@@ -66,19 +66,22 @@ def main():
         for rel in kept:
             f.write(rel.encode() + b"\0")
     comp = ("zstd", f"-{args.level}") if ext == "tar.zst" else ("gzip", f"-{args.level}")
+    # The compressor reads tar's stdout and writes the compressed stream to the
+    # asset file we open here. Do NOT hand zstd an -o path: the file already
+    # exists (we just created it) and zstd refuses to overwrite it. Both zstd
+    # and gzip emit the compressed stream on stdout, redirected to `out`.
     with open(asset, "wb") as out:
-        tar = subprocess.Popen(["tar", "--null", "-cf", "-", "-T", str(lst)], cwd=root)
-        proc = subprocess.Popen([comp[0], *comp[1].split(), "-o", str(asset)], stdin=tar.stdout, stdout=out)
-        tar.stdout.close()
+        tar = subprocess.Popen(["tar", "--null", "-cf", "-", "-T", str(lst)], cwd=root,
+                               stdout=subprocess.PIPE)
+        proc = subprocess.Popen([comp[0], comp[1]], stdin=tar.stdout, stdout=out)
+        tar.stdout.close()  # closing the parent's pipe end lets tar die on SIGPIPE
         if proc.wait() != 0:
             sys.exit("compression failed")
         if tar.wait() != 0:
             sys.exit("tar failed")
     lst.unlink()
 
-    digest = hashlib.sha256(asset.read_bytes()).hexdigest()
     sums = out_dir / "SHA256SUMS"
-    lines = [f"{digest}  {asset.name}"]
     if args.split_bytes:
         part_size = args.split_bytes * 1024 * 1024
         subprocess.run(["split", "-b", str(part_size), str(asset), str(asset) + ".part-"], check=True)
@@ -88,9 +91,12 @@ def main():
             d = hashlib.sha256(part.read_bytes()).hexdigest()
             lines.append(f"{d}  {part.name}")
         asset.unlink()
-
-    size_mb = asset.stat().st_size / 2**20 if asset.exists() else sum(
-        p.stat().st_size for p in out_dir.glob(asset.name + ".part-*")) / 2**20
+        size_mb = sum(p.stat().st_size for p in parts) / 2**20
+    else:
+        digest = hashlib.sha256(asset.read_bytes()).hexdigest()
+        lines = [f"{digest}  {asset.name}"]
+        size_mb = asset.stat().st_size / 2**20
+    sums.write_text("".join(f"{line}\n" for line in lines))
     print(f"asset: {asset.name}  {size_mb:.1f} MiB  from {len(kept)} files "
           f"({skipped_dup} duplicate copies collapsed)")
     print(f"checksums: {sums}")
